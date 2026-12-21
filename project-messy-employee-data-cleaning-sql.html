@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Messy Employee Data Cleaning (SQL) · Li Zhao</title>
+<meta name="claude:search" content="Personal portfolio homepage for Li Zhao, a machine learning engineer and data analyst, styled as a glossy mid-2000s Frutiger Aero page. It has a status and mood switcher, a mini music player, a visitor odometer, a clock, 88x31 badges, project cards and a notebook. Also known as a retro Windows Vista or Web 2.0 style homepage.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+<header class="banner glass">
+<span class="bubble" style="width:46px;height:46px;right:30px;top:12px"></span><span class="bubble" style="width:24px;height:24px;right:100px;top:50px;animation-delay:-2s"></span><span class="bubble" style="width:16px;height:16px;right:160px;top:20px;animation-delay:-4s"></span>
+<h1>LI ZHAO // Machine Learning Engineer &amp; Data Analyst</h1>
+<p>Exploring Data • Training Models • Moving Forward</p>
+</header>
+<nav class="glass"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="notebook.html">Notebook</a><a href="contact.html">Contact</a><a href="#" id="theme">Theme ☀/☾</a></nav>
+<div id="vproj" data-id="messy-employee-data-cleaning-sql"></div>
+<footer class="glass"><div>© 2026 Li Zhao · Best viewed in any browser · Made with HTML/CSS/JS and a lot of gloss</div></footer>
+</div>
+<div id="lb"><img alt=""></div>
+<script type="text/markdown" id="md-messy-employee-data-cleaning-sql">
+# 🧹 Messy Employee Data Cleaning with SQL
+
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791.svg)
+![SQL](https://img.shields.io/badge/SQL-100%25%20Pure%20SQL-blue.svg)
+![PL/pgSQL](https://img.shields.io/badge/PL%2FpgSQL-Custom%20Function-4B8BBE.svg)
+![Dataset](https://img.shields.io/badge/Dataset-1000%20rows%20x%2025%20cols-informational.svg)
+![Focus](https://img.shields.io/badge/Focus-Data%20Cleaning-red.svg)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen.svg)
+
+I cleaned a messy 1,000-row employee dataset using **pure SQL (PostgreSQL)**, handling placeholder emails, inconsistent dates, duplicate records, mixed formatting and out-of-range values, with no Pandas or Python.
+
+---
+
+## 📌 Project Overview
+
+The goal of this project is to turn a deliberately dirty HR dataset into a consistent, analysis-ready table using only SQL. Highlights: an error-tolerant date-parsing function, regex-based normalization, duplicate removal with `ctid`, and a validation script that checks the result.
+
+---
+
+## 📂 Dataset
+
+- **Source:** Kaggle – "Messy Employee Data"
+- **Size:** 1,000 rows × 25 columns
+- **Main problems:** mixed date formats, placeholder values (`N/A`, `??`, empty strings), inconsistent casing and labels, text in numeric columns, out-of-range values, duplicate records
+
+---
+
+## 🛠 Tools
+
+- PostgreSQL
+- SQL only (no Pandas / Python)
+
+---
+
+## 🔄 Cleaning Workflow
+
+```
+Raw CSV
+   │
+   ▼
+Import into PostgreSQL
+   │
+   ▼
+Profiling (inspect columns, find issues)
+   │
+   ▼
+Cleaning (trim, standardize, placeholders → NULL, dedup, range checks)
+   │
+   ▼
+Type Conversion (salary, Performance Rating, Project Count)
+   │
+   ▼
+Validation (04_validate.sql)
+   │
+   ▼
+Clean Table
+```
+
+---
+
+## 🧹 What Was Cleaned
+
+| Issue | Column(s) | Solution |
+|---|---|---|
+| Inconsistent IDs | `employeeid` | Remove hyphens, uppercase |
+| Name formatting | `Full Name` | `trim` + `initcap` |
+| Placeholder emails | `email` | Known placeholders (`n/a`, `none`, `invalid-email`, ...) → `NULL` |
+| Messy phone numbers | `Phone Number` | Placeholders → `NULL`, strip punctuation, drop extensions |
+| Duplicate rows | `employeeid`, `email` | Self-join `DELETE` using `ctid` |
+| Gender variants | `gender` | Map `m/f` → `Male/Female`, `initcap`, empty → `NULL` |
+| Impossible ages | `age` | Outside 18–99 → `NULL` |
+| Country variants | `country` | Remove dots, `initcap`, map to `USA` / `UAE` |
+| Department variants | `department` | `initcap`, map to `HR`, `IT`, `Operations` |
+| Mixed date formats | `Join Date`, `Last Active Date` | Regex + `safe_to_date()` → ISO `YYYY-MM-DD` |
+| Salary as text | `salary` | Strip non-digits, cast to `integer`, range check |
+| Boolean-like flags | `Is Manager`, `Remote Worker` | `True/1/Y` → `Yes`, `False/0/N` → `No` |
+| Text in numeric columns | `Performance Rating`, `Project Count` | `five` → 5, `several` → `NULL`, cast, range checks |
+| Out-of-range scores | `Engagement Score` | Outside 0–100 → `NULL` |
+| Placeholder text | `notes`, `Job Title`, `status`, ... | `''`, `??`, `N/A` → `NULL` |
+| Categorical formatting | `status`, `Contract Type`, `Signup Source`, `Payment Method` | `trim` + `initcap`, hyphenate contract types, `CC` → `Credit Card` |
+
+---
+
+## 📊 Results
+
+| Metric | Before | After |
+|---|---|---|
+| Total rows | 1000 | [Fill in after running validation SQL] |
+| Duplicate `employeeid` | [Fill in] | [Fill in after running validation SQL] |
+| Non-standard dates | [Fill in] | [Fill in after running validation SQL] |
+| Age range | [Fill in] | [Fill in after running validation SQL] |
+| Salary range | [Fill in] | [Fill in after running validation SQL] |
+
+Full details: [`reports/before_after.md`](https://github.com/compuser21/sql_clean_data/blob/main/reports/before_after.md)
+
+---
+
+## 📁 Project Structure
+
+```
+sql_clean_data
+├── data
+│   ├── clean
+│   │   └── clean_employee_data.csv
+│   └── messy
+│       └── messy_employee_data.csv
+├── README.md
+├── reports
+│   └── before_after.md
+└── sql
+    ├── clean.sql
+    └── validate.sql
+
+```
+
+---
+
+## 💡 Key Learnings
+
+1. **Error-tolerant parsing:** a `safe_to_date()` PL/pgSQL function turns failed conversions into `NULL` instead of aborting a whole `UPDATE`.
+2. **Regex-driven branching:** `CASE WHEN col ~ 'pattern'` picks the right date format for each row, so one column with eight formats is handled in a single statement.
+3. **Ambiguous dates need explicit assumptions:** `COALESCE` tries `MM-DD-YYYY` and then `DD-MM-YYYY`. That is a month-first assumption, not a true resolution, and I documented it as a trade-off.
+4. **Deduplication with `ctid`:** PostgreSQL's physical row ID lets a self-join delete duplicates when there is no unique key.
+5. **Clean first, then convert types:** placeholders like `several` or `n/a` must become `NULL` before `ALTER COLUMN ... TYPE`, or the cast fails.
+6. **Don't guess:** unfixable values become `NULL` instead of invented replacements.
+7. **Edge cases in SQL itself:** `NULL = NULL` is not true (so NULL emails aren't deduplicated), and `initcap()` breaks acronyms like `UAE`, which need explicit mappings.
+
+---
+
+## 🚀 How to Run
+
+1. **Create a database**
+```bash
+   createdb employee_cleaning
+```
+2. **Create the table**
+```bash
+   psql -d employee_cleaning -f sql/01_create_table.sql
+```
+3. **Import the CSV** (`02_import_data.sql` uses `\copy`)
+```bash
+   psql -d employee_cleaning -f sql/02_import_data.sql
+```
+4. **Run the cleaning script**
+```bash
+   psql -d employee_cleaning -f sql/03_clean.sql
+```
+5. **Run the validation script**
+```bash
+   psql -d employee_cleaning -f sql/04_validate.sql
+```
+
+> ⚠️ The cleaning script modifies the table in place and changes column types, so it
+> is meant to run **once** on a freshly imported table. To re-run, drop the table and re-import.
+
+---
+
+## 👤 Author
+- Li Zhao (compuser21)
+- Aspiring Data Analyst / ML Engineer
+- Focus: Data Analysis, Machine Learning, and Real-world Data Projects
+- [GitHub: @compuser21](https://github.com/compuser21)
+</script>
+<script src="script.js"></script>
+</body>
+</html>
