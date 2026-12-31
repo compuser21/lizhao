@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>笔记 · 李炤</title>
+<meta name="claude:search" content="李炤的个人作品集主页，机器学习工程师与数据分析师，采用光泽感十足的 2000 年代中期 Frutiger Aero 风格。包含状态与心情切换、迷你音乐播放器、访客里程表、时钟、88x31 徽章、项目卡片和笔记。也被称为复古 Windows Vista 或 Web 2.0 风格主页。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="wrap">
+<header class="banner glass">
+<span class="bubble" style="width:46px;height:46px;right:30px;top:12px"></span><span class="bubble" style="width:24px;height:24px;right:100px;top:50px;animation-delay:-2s"></span><span class="bubble" style="width:16px;height:16px;right:160px;top:20px;animation-delay:-4s"></span>
+<h1>李炤 // 机器学习工程师 &amp; 数据分析师</h1>
+<p>探索数据 • 训练模型 • 不断前行</p>
+</header>
+<nav class="glass"><a href="index.html">首页</a><a href="about.html">关于</a><a href="projects.html">项目</a><a href="contact.html">联系</a><a href="../index.html" hreflang="en">English</a><a href="#" id="theme">主题 ☀/☾</a></nav>
+<div id="cols">
+<aside class="col">
+<section class="glass"><h3>个人资料</h3><div class="in" style="text-align:center"><div class="av"></div><b>李炤</b><br><small>机器学习工程师 · 数据分析师</small><p style="text-align:left;margin:6px 0 0">热衷于预测建模、统计分析和清晰的数据可视化。靠茶和悦耳的音乐保持动力。</p></div></section>
+
+<section class="glass"><h3 class="g">状态与心情</h3><div class="in">
+<label>正在做：</label><select id="st" disabled><option>备考中 📚</option><option>编写与开发项目 💻</option><option>训练机器学习模型 🧠</option><option>凌晨两点调试 ☕</option></select>
+<div style="margin:6px 0 2px;font-size:12px">项目 / 备考进度：<b id="pv">40%</b></div>
+<div class="prog"><i id="pb"></i></div>
+<label style="display:block;margin-top:6px">心情：</label><select id="md" disabled><option>专注模式（请勿打扰）🎧</option><option>咖啡因加持，势不可挡 ⚡</option><option>脑力全开 🔥</option><option>像高手一样打怪抓虫 🛡️</option><option>轻松怀旧 🌊</option></select>
+<div id="show" style="margin-top:6px;padding:5px;border-radius:6px;background:var(--card2);border:1px solid var(--edge)"></div>
+</div></section>
+
+<section class="glass"><h3>♪ 迷你播放器</h3><div class="in"><div class="player" id="pl">
+<div class="mq"><span id="mqt">正在播放：BEYOND - 海阔天空</span></div>
+<div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<input type="range" id="seek" min="0" max="100" value="0">
+<div class="ctl"><button class="btn" id="pv_">⏮</button><button class="btn" id="pp">▶</button><button class="btn" id="nx">⏭</button><input type="range" id="vol" min="0" max="1" step=".05" value=".6" style="width:70px"></div>
+<ul class="pl" id="list"></ul>
+<div style="margin-top:6px;font-size:11px">加载自己的 MP3：<input type="file" id="up" accept="audio/*" style="color:#9cd;padding:0"></div>
+</div>
+<audio id="au" preload="none"></audio>
+<small style="color:var(--mute)">音频：通过 Apple iTunes 提供的 30 秒试听。可在下方添加自己的 MP3，或在脚本中歌曲的 <code>src</code> 字段填入文件 URL。</small></div></section>
+
+<section class="glass"><h3>技术栈</h3><div class="in">
+<span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-Learn</span><span class="tag">Streamlit</span><span class="tag g">Linux (Ubuntu)</span><span class="tag g">Git/GitHub Pages</span><span class="tag">数据分析</span><span class="tag">机器学习</span><span class="tag g">SQL</span><span class="tag g">PostgreSQL</span><span class="tag g">matplotlib</span><span class="tag">数据清洗</span><span class="tag">数据解析</span><span class="tag">API</span></div></section>
+</aside>
+<main class="col">
+<section class="glass" id="notes"><h3>我的笔记</h3><div class="in">
+<p><b>这本笔记暂时还是空的。</b></p>
+<p>之后我会在这里写点东西——笔记、正在学习的内容，以及一路上的想法。欢迎不久后再来看看！</p></div></section>
+</main>
+<aside class="col">
+<section class="glass"><h3>天气与时间</h3><div class="in"><div style="text-align:center;font-size:36px">⛅</div><div class="clock" id="clk">00:00:00</div><div style="text-align:center" id="dt"></div><div style="text-align:center;color:var(--mute)">晴，偶有梯度下降</div></div></section>
+
+<section class="glass"><h3 class="g">访客</h3><div class="in"><div class="odo" id="odo"></div><div style="text-align:center;font-size:11px;margin-top:4px;color:var(--mute)">你是第 <span id="vn"></span> 位访客</div></div></section>
+
+
+<section class="glass"><h3>88×31 徽章</h3><div class="in"><div class="badges">
+<div class="b88" style="background:linear-gradient(#3b8fd0,#14508a)">PYTHON<br>POWERED</div>
+<div class="b88" style="background:linear-gradient(#f4a53a,#c0661a)">SCIKIT-<br>LEARN</div>
+<div class="b88" style="background:linear-gradient(#7ad02a,#3a8a10)">DATA<br>ANALYST</div>
+<div class="b88" style="background:linear-gradient(#5fd0ff,#1aa07a)">FRUTIGER<br>AERO WEB</div>
+<div class="b88" style="background:linear-gradient(#e86a3a,#a02a10);grid-column:span 2;width:100%">MADE WITH HTML/CSS</div></div></div></section>
+
+
+
+<section class="glass"><h3>机器学习网站环</h3><div class="in" style="text-align:center"><div style="font-weight:700">[ <a href="#" class="ring">上一个</a> | <a href="#" class="ring">随机</a> | <a href="#" class="ring">下一个</a> ]</div><div id="rg" style="font-size:11px;margin-top:4px;color:var(--mute)">机器学习网站环成员</div></div></section>
+</aside>
+</div>
+<footer class="glass"><div>© 2026 李炤 · 在任何浏览器中均可获得最佳浏览体验 · 用 HTML/CSS/JS 和大量光泽效果制作</div></footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
