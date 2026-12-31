@@ -70,7 +70,6 @@ const PROJECTS=[
 {src:'https://raw.githubusercontent.com/compuser21/data_cleaning_example/main/graphics/top10crimes.png',cap:'Top Crime Types'},
 {src:'https://raw.githubusercontent.com/compuser21/data_cleaning_example/main/graphics/crimeseverity.png',cap:'Crime Severity Distribution'}
 ]},
-{id:'messy-employee-data-cleaning-sql',emoji:'🗄️',title:'Messy Employee Data Cleaning with SQL',summary:'Turned a messy 1,000-row employee dataset into an analysis-ready table using pure PostgreSQL — no Python or Pandas.',tags:['PostgreSQL','SQL','Data Cleaning'],github:'https://github.com/compuser21/sql_clean_data',status:'Completed',year:'2026',screenshots:[]},
 {id:'used-car-price-prediction',emoji:'🚗',title:'Used Car Price Prediction Model',summary:'Compared regression models and tuned Gradient Boosting to predict used-car prices, reaching R² 0.897 on the test set.',tags:['Scikit-Learn','Machine Learning','Regression'],github:'https://github.com/compuser21/used_cars_ml',status:'Completed',year:'2026',screenshots:[
 {src:'https://raw.githubusercontent.com/compuser21/used_cars_ml/main/graphics/predicted_vs_true.png',cap:'Predicted vs True Prices'},
 {src:'https://raw.githubusercontent.com/compuser21/used_cars_ml/main/graphics/residual_plot.png',cap:'Residual Plot'},
